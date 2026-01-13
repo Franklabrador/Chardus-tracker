@@ -2,171 +2,48 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Chardus">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
   <title>Chardus Tracker</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fff;
-      min-height: 100vh;
-      padding: 20px;
-      padding-top: max(20px, env(safe-area-inset-top));
-      padding-bottom: calc(140px + env(safe-area-inset-bottom));
-    }
-    .header { text-align: center; margin-bottom: 24px; }
-    .header h1 { font-size: 28px; font-weight: 700; }
-    .header p { color: #8a8a8e; font-size: 14px; margin-top: 4px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .stat {
-      background: #141416;
-      border: 1px solid #2a2a2e;
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-    }
-    .stat .val { font-size: 24px; font-weight: 700; }
-    .stat .lbl { font-size: 11px; color: #8a8a8e; text-transform: uppercase; margin-top: 4px; }
-    .stat.pending .val { color: #ff9500; }
-    .stat.paid .val { color: #30d158; }
-    .stat.total .val { color: #0a84ff; }
-    .month-header {
-      font-size: 13px;
-      font-weight: 600;
-      color: #8a8a8e;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-      margin-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .month-header:first-child { margin-top: 0; }
-    .month-badge {
-      background: #2a2a2e;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-    }
-    .order {
-      background: #141416;
-      border: 1px solid #2a2a2e;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .order.is-paid {
-      border-color: #30d158;
-      opacity: 0.7;
-    }
-    .order-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .order-product {
-      font-size: 15px;
-      font-weight: 600;
-      flex: 1;
-      padding-right: 12px;
-      line-height: 1.3;
-    }
-    .order-price {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ff9500;
-      white-space: nowrap;
-    }
-    .order.is-paid .order-price { color: #30d158; }
-    .order-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #8a8a8e;
-    }
-    .order-id { font-family: monospace; font-size: 11px; }
-    .order-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #2a2a2e;
-    }
-    .btn {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-pay { background: #30d158; color: #000; }
-    .btn-unpay { background: #2a2a2e; color: #fff; }
-    .btn-del { background: #ff453a; color: #fff; flex: 0.3; }
-    .upload-area {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 20px;
-      padding-bottom: max(20px, env(safe-area-inset-bottom));
-      background: linear-gradient(to top, #0a0a0b 80%, transparent);
-    }
-    .upload-btn {
-      width: 100%;
-      padding: 18px;
-      background: #ff9500;
-      color: #000;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .upload-btn.loading {
-      background: #666;
-      pointer-events: none;
-    }
-    #fileInput { display: none; }
-    .empty {
-      text-align: center;
-      padding: 60px 20px;
-      color: #8a8a8e;
-    }
-    .empty-icon { font-size: 48px; margin-bottom: 16px; }
-    .toast {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0,0,0,0.95);
-      padding: 16px 24px;
-      border-radius: 12px;
-      font-size: 14px;
-      z-index: 1000;
-      display: none;
-    }
-    .toast.show { display: block; }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0a0a0b;color:#fff;min-height:100vh;padding:20px;padding-bottom:140px}
+    .header{text-align:center;margin-bottom:24px}
+    .header h1{font-size:28px;font-weight:700}
+    .header p{color:#8a8a8e;font-size:14px;margin-top:4px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+    .stat{background:#141416;border:1px solid #2a2a2e;border-radius:16px;padding:16px;text-align:center}
+    .stat .val{font-size:24px;font-weight:700}
+    .stat .lbl{font-size:11px;color:#8a8a8e;text-transform:uppercase;margin-top:4px}
+    .stat.pend .val{color:#ff9500}
+    .stat.paid .val{color:#30d158}
+    .stat.total .val{color:#0a84ff}
+    .month{font-size:13px;font-weight:600;color:#8a8a8e;text-transform:uppercase;letter-spacing:1px;margin:24px 0 12px;display:flex;justify-content:space-between}
+    .badge{background:#2a2a2e;padding:4px 10px;border-radius:12px;font-size:12px}
+    .order{background:#141416;border:1px solid #2a2a2e;border-radius:16px;padding:16px;margin-bottom:12px}
+    .order.is-paid{border-color:#30d158;opacity:0.7}
+    .order-top{display:flex;justify-content:space-between;margin-bottom:12px}
+    .order-name{font-size:15px;font-weight:600;flex:1;padding-right:12px;line-height:1.3}
+    .order-price{font-size:18px;font-weight:700;color:#ff9500}
+    .order.is-paid .order-price{color:#30d158}
+    .order-meta{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8e}
+    .order-id{font-family:monospace;font-size:10px}
+    .order-actions{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #2a2a2e}
+    .btn{flex:1;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+    .btn-pay{background:#30d158;color:#000}
+    .btn-unpay{background:#2a2a2e;color:#fff}
+    .btn-del{background:#ff453a;color:#fff;flex:0;padding:12px 18px}
+    .upload{position:fixed;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top,#0a0a0b 80%,transparent)}
+    .upload-btn{width:100%;padding:18px;background:#ff9500;color:#000;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+    .upload-btn.loading{background:#555;pointer-events:none}
+    .empty{text-align:center;padding:60px 20px;color:#8a8a8e}
+    .empty-icon{font-size:48px;margin-bottom:16px}
+    .toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.95);padding:20px 28px;border-radius:16px;font-size:15px;z-index:1000;text-align:center;display:none;max-width:85%}
+    .toast.show{display:block}
+    input[type="file"]{display:none}
   </style>
 </head>
 <body>
@@ -174,222 +51,227 @@
     <h1>💖 Chardus Tracker</h1>
     <p>Sube screenshots de pedidos</p>
   </div>
-
   <div class="stats">
-    <div class="stat pending">
-      <div class="val" id="pendingCount">0</div>
-      <div class="lbl">Pendientes</div>
-    </div>
-    <div class="stat paid">
-      <div class="val" id="paidCount">0</div>
-      <div class="lbl">Pagados</div>
-    </div>
-    <div class="stat total">
-      <div class="val" id="totalAmount">$0</div>
-      <div class="lbl">Total</div>
-    </div>
+    <div class="stat pend"><div class="val" id="pendCount">0</div><div class="lbl">Pendientes</div></div>
+    <div class="stat paid"><div class="val" id="paidCount">0</div><div class="lbl">Pagados</div></div>
+    <div class="stat total"><div class="val" id="totalAmt">$0</div><div class="lbl">Total</div></div>
   </div>
-
-  <div id="ordersList"></div>
-
-  <div class="upload-area">
-    <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('fileInput').click()">
+  <div id="list"></div>
+  <div class="upload">
+    <label class="upload-btn" id="uploadBtn">
       ➕ Subir Screenshots
-    </button>
-    <input type="file" id="fileInput" accept="image/*" multiple>
+      <input type="file" id="fileInput" accept="image/*" multiple>
+    </label>
   </div>
-
   <div class="toast" id="toast"></div>
 
-  <script>
-    let orders = JSON.parse(localStorage.getItem('amazon_reviews') || '[]');
+<script>
+let orders = JSON.parse(localStorage.getItem('chardus_data') || '[]');
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
-    }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
 
-    function saveOrders() {
-      localStorage.setItem('amazon_reviews', JSON.stringify(orders));
-      updateStats();
-      renderOrders();
-    }
+function save() {
+  localStorage.setItem('chardus_data', JSON.stringify(orders));
+  updateStats();
+  render();
+}
 
-    function updateStats() {
-      const pending = orders.filter(o => !o.paid);
-      const paid = orders.filter(o => o.paid);
-      const total = paid.reduce((s, o) => s + o.price, 0);
-      document.getElementById('pendingCount').textContent = pending.length;
-      document.getElementById('paidCount').textContent = paid.length;
-      document.getElementById('totalAmount').textContent = '$' + total.toFixed(0);
-    }
+function updateStats() {
+  const pend = orders.filter(o => !o.paid);
+  const paid = orders.filter(o => o.paid);
+  const total = paid.reduce((s, o) => s + o.price, 0);
+  document.getElementById('pendCount').textContent = pend.length;
+  document.getElementById('paidCount').textContent = paid.length;
+  document.getElementById('totalAmt').textContent = '$' + total.toFixed(0);
+}
 
-    function togglePaid(id) {
-      const o = orders.find(x => x.id === id);
-      if (o) { o.paid = !o.paid; saveOrders(); }
-    }
+function togglePaid(id) {
+  const o = orders.find(x => x.id === id);
+  if (o) { o.paid = !o.paid; save(); }
+}
 
-    function deleteOrder(id) {
-      if (confirm('¿Eliminar este pedido?')) {
-        orders = orders.filter(x => x.id !== id);
-        saveOrders();
-      }
-    }
+function deleteOrder(id) {
+  if (confirm('¿Eliminar este pedido?')) {
+    orders = orders.filter(x => x.id !== id);
+    save();
+  }
+}
 
-    function groupByMonth(list) {
-      const groups = {};
-      const months = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-      
-      list.forEach(o => {
-        const parts = o.date.split('/');
-        const m = parseInt(parts[0]);
-        const y = parts[2];
-        const key = y + '-' + String(m).padStart(2,'0');
-        const label = months[m] + ' ' + y;
-        if (!groups[key]) groups[key] = { label, orders: [] };
-        groups[key].orders.push(o);
-      });
+function groupByMonth(list) {
+  const groups = {};
+  const months = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  list.forEach(o => {
+    const parts = (o.date || '01/01/2025').split('/');
+    const m = parseInt(parts[0]) || 1;
+    const y = parts[2] || '2025';
+    const key = y + '-' + String(m).padStart(2, '0');
+    const label = (months[m] || 'Enero') + ' ' + y;
+    if (!groups[key]) groups[key] = { label, orders: [] };
+    groups[key].orders.push(o);
+  });
+  const keys = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+  keys.forEach(k => {
+    groups[k].orders.sort((a, b) => a.paid === b.paid ? 0 : a.paid ? 1 : -1);
+  });
+  return keys.map(k => groups[k]);
+}
 
-      const keys = Object.keys(groups).sort((a,b) => b.localeCompare(a));
-      keys.forEach(k => {
-        groups[k].orders.sort((a,b) => {
-          if (a.paid !== b.paid) return a.paid ? 1 : -1;
-          return new Date(b.date) - new Date(a.date);
-        });
-      });
-
-      return keys.map(k => groups[k]);
-    }
-
-    function renderOrders() {
-      const container = document.getElementById('ordersList');
-      
-      if (orders.length === 0) {
-        container.innerHTML = '<div class="empty"><div class="empty-icon">📷</div><p>No hay pedidos aún<br>Sube tus screenshots</p></div>';
-        return;
-      }
-
-      const grouped = groupByMonth(orders);
-      let html = '';
-
-      grouped.forEach(g => {
-        html += `<div class="month-header"><span>${g.label}</span><span class="month-badge">${g.orders.length} pedidos</span></div>`;
-        
-        g.orders.forEach(o => {
-          html += `
-            <div class="order ${o.paid ? 'is-paid' : ''}">
-              <div class="order-top">
-                <div class="order-product">${o.product}</div>
-                <div class="order-price">$${o.price.toFixed(2)}</div>
-              </div>
-              <div class="order-meta">
-                <span class="order-id">#${o.orderNum}</span>
-                <span>${o.date}</span>
-              </div>
-              <div class="order-actions">
-                <button class="btn ${o.paid ? 'btn-unpay' : 'btn-pay'}" onclick="togglePaid('${o.id}')">
-                  ${o.paid ? '↩ Desmarcar' : '✓ Pagado'}
-                </button>
-                <button class="btn btn-del" onclick="deleteOrder('${o.id}')">🗑</button>
-              </div>
-            </div>
-          `;
-        });
-      });
-
-      container.innerHTML = html;
-    }
-
-    async function processImage(file) {
-      const base64 = await new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result.split(',')[1]);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
-
-      const resp = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          messages: [{
-            role: 'user',
-            content: [
-              { type: 'image', source: { type: 'base64', media_type: file.type, data: base64 } },
-              { type: 'text', text: 'Extract from this Amazon order screenshot. Return ONLY valid JSON:\n{"orderNum": "114-XXXXXXX-XXXXXXX", "product": "name max 50 chars", "price": 00.00, "date": "MM/DD/YYYY"}\nUse item price not Grand Total. Date from "Order placed".' }
-            ]
-          }]
-        })
-      });
-
-      const data = await resp.json();
-      const text = data.content[0].text;
-      const match = text.match(/\{[\s\S]*\}/);
-      if (!match) throw new Error('No data');
-      return JSON.parse(match[0]);
-    }
-
-    async function processFiles(files) {
-      const btn = document.getElementById('uploadBtn');
-      let added = 0, dups = 0, errs = 0;
-
-      for (let i = 0; i < files.length; i++) {
-        btn.textContent = `⏳ Procesando ${i+1}/${files.length}...`;
-        btn.classList.add('loading');
-
-        try {
-          const ext = await processImage(files[i]);
-          const exists = orders.some(o => o.orderNum === ext.orderNum);
-          
-          if (exists) {
-            dups++;
-          } else {
-            orders.unshift({
-              id: Date.now().toString() + i,
-              orderNum: ext.orderNum,
-              product: ext.product,
-              price: parseFloat(ext.price) || 0,
-              date: ext.date,
-              paid: false
-            });
-            added++;
-          }
-        } catch (e) {
-          console.error(e);
-          errs++;
-        }
-      }
-
-      saveOrders();
-      btn.textContent = '➕ Subir Screenshots';
-      btn.classList.remove('loading');
-
-      let msg = `✓ ${added} agregados`;
-      if (dups > 0) msg += ` • ${dups} duplicados`;
-      if (errs > 0) msg += ` • ${errs} errores`;
-      showToast(msg);
-      
-      // Show love message after a delay
-      setTimeout(() => {
-        showToast('💖 Gracias por usar Chardus, te amo 💖');
-      }, 3000);
-    }
-
-    document.getElementById('fileInput').addEventListener('change', e => {
-      const files = Array.from(e.target.files || []);
-      if (files.length > 0) {
-        processFiles(files);
-        e.target.value = '';
-      }
+function render() {
+  const container = document.getElementById('list');
+  if (orders.length === 0) {
+    container.innerHTML = '<div class="empty"><div class="empty-icon">📦</div><p>No hay pedidos<br>Sube tus screenshots</p></div>';
+    return;
+  }
+  const grouped = groupByMonth(orders);
+  let html = '';
+  grouped.forEach(g => {
+    html += '<div class="month"><span>' + g.label + '</span><span class="badge">' + g.orders.length + '</span></div>';
+    g.orders.forEach(o => {
+      html += '<div class="order ' + (o.paid ? 'is-paid' : '') + '">' +
+        '<div class="order-top"><div class="order-name">' + o.product + '</div><div class="order-price">$' + o.price.toFixed(2) + '</div></div>' +
+        '<div class="order-meta"><span class="order-id">#' + o.orderNum + '</span><span>' + o.date + '</span></div>' +
+        '<div class="order-actions">' +
+        '<button class="btn ' + (o.paid ? 'btn-unpay' : 'btn-pay') + '" onclick="togglePaid(\'' + o.id + '\')">' + (o.paid ? '↩ Desmarcar' : '✓ Pagado') + '</button>' +
+        '<button class="btn btn-del" onclick="deleteOrder(\'' + o.id + '\')">🗑</button>' +
+        '</div></div>';
     });
+  });
+  container.innerHTML = html;
+}
 
-    // Initial render
-    updateStats();
-    renderOrders();
-  </script>
+function extractData(text) {
+  let orderNum = null;
+  const orderMatch = text.match(/Order\s*#?\s*(1\d{2}[-\s]?\d{7}[-\s]?\d{7})/i) || text.match(/(1\d{2}[-\s]?\d{7}[-\s]?\d{7})/);
+  if (orderMatch) {
+    orderNum = orderMatch[1].replace(/\s/g, '').replace(/(\d{3})(\d{7})(\d{7})/, '$1-$2-$3');
+  }
+
+  let date = null;
+  const dateMatch = text.match(/Order placed[:\s]*([A-Za-z]+\s+\d{1,2},?\s+\d{4})/i) || text.match(/([A-Za-z]+\s+\d{1,2},?\s+\d{4})/);
+  if (dateMatch) {
+    const d = new Date(dateMatch[1]);
+    if (!isNaN(d)) {
+      date = (d.getMonth()+1).toString().padStart(2,'0') + '/' + d.getDate().toString().padStart(2,'0') + '/' + d.getFullYear();
+    }
+  }
+  if (!date) {
+    const today = new Date();
+    date = (today.getMonth()+1).toString().padStart(2,'0') + '/' + today.getDate().toString().padStart(2,'0') + '/' + today.getFullYear();
+  }
+
+  let price = 0;
+  const priceMatches = text.match(/\$\s*(\d+\.?\d*)/g) || [];
+  const prices = priceMatches.map(p => parseFloat(p.replace('$','').trim())).filter(p => p > 0 && p < 5000);
+  if (prices.length > 0) {
+    prices.sort((a,b) => a - b);
+    price = prices[Math.floor(prices.length / 2)] || prices[0];
+  }
+
+  let product = 'Producto Amazon';
+  const productPatterns = [
+    /([A-Z][A-Za-z0-9\s\-\,\.]{10,50}(?:\.{3})?)/,
+    /for\s+([A-Za-z][A-Za-z0-9\s]{5,40})/i
+  ];
+  for (const pattern of productPatterns) {
+    const match = text.match(pattern);
+    if (match && match[1].trim().length > 8 && !/order|placed|shipped|delivery|cancel|track|visa|prime|amazon|total|subtotal/i.test(match[1])) {
+      product = match[1].trim().substring(0, 45);
+      break;
+    }
+  }
+
+  return { orderNum, date, price, product };
+}
+
+async function processImage(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('apikey', 'K89674275488957');
+  formData.append('language', 'eng');
+  formData.append('isOverlayRequired', 'false');
+
+  const response = await fetch('https://api.ocr.space/parse/image', {
+    method: 'POST',
+    body: formData
+  });
+
+  const result = await response.json();
+  
+  if (result.ParsedResults && result.ParsedResults[0]) {
+    const text = result.ParsedResults[0].ParsedText;
+    return extractData(text);
+  }
+  throw new Error('OCR failed');
+}
+
+async function processFiles(files) {
+  const btn = document.getElementById('uploadBtn');
+  btn.classList.add('loading');
+  
+  let added = 0, dups = 0, errs = 0;
+
+  for (let i = 0; i < files.length; i++) {
+    btn.innerHTML = '⏳ ' + (i + 1) + '/' + files.length + '...';
+    
+    try {
+      const data = await processImage(files[i]);
+      
+      if (!data.orderNum) {
+        errs++;
+        continue;
+      }
+
+      if (orders.some(o => o.orderNum === data.orderNum)) {
+        dups++;
+        continue;
+      }
+
+      orders.unshift({
+        id: Date.now().toString() + '_' + i,
+        orderNum: data.orderNum,
+        product: data.product,
+        price: data.price,
+        date: data.date,
+        paid: false
+      });
+      added++;
+    } catch (err) {
+      console.error(err);
+      errs++;
+    }
+  }
+
+  save();
+  btn.classList.remove('loading');
+  btn.innerHTML = '➕ Subir Screenshots<input type="file" id="fileInput" accept="image/*" multiple>';
+  document.getElementById('fileInput').addEventListener('change', handleFiles);
+
+  let msg = '✓ ' + added + ' agregados';
+  if (dups > 0) msg += ' • ' + dups + ' duplicados';
+  if (errs > 0) msg += ' • ' + errs + ' errores';
+  showToast(msg);
+
+  if (added > 0) {
+    setTimeout(() => showToast('💖 Gracias por usar Chardus, te amo 💖'), 3500);
+  }
+}
+
+function handleFiles(e) {
+  const files = Array.from(e.target.files || []);
+  if (files.length > 0) {
+    processFiles(files);
+    e.target.value = '';
+  }
+}
+
+document.getElementById('fileInput').addEventListener('change', handleFiles);
+updateStats();
+render();
+</script>
 </body>
 </html>
